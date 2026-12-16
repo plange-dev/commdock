@@ -1,6 +1,6 @@
 [package]
 name = "commdock"
-version = "1.0.0"
+version = "1.0.1"
 edition = "2024"
 description = "Oeffnet Teams im Web als Ubuntu-App mit Tray-Symbol"
 license = "MIT"
