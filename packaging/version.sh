@@ -14,6 +14,7 @@ case "$1" in
   show) echo "$have" ;;
   next) next "$2" ;;
   bump|check)
+    git fetch -q origin +refs/heads/main:refs/remotes/origin/main
     main=$(git show origin/main:Cargo.toml | read_version)
     want=$(next "$main")
     if [ "$1" = check ]; then

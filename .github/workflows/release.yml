@@ -18,9 +18,7 @@ jobs:
         run: test "v$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)" = "$GITHUB_REF_NAME"
       - name: nightly genau eine Version vor main
         if: github.ref == 'refs/heads/nightly'
-        run: |
-          git fetch --depth=1 origin main:refs/remotes/origin/main
-          packaging/version.sh check
+        run: packaging/version.sh check
       - run: cargo test --locked
       - run: packaging/build-deb.sh
       - run: |
