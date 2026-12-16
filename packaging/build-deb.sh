@@ -10,6 +10,7 @@ install -Dm755 "${CARGO_TARGET_DIR:-target}/release/commdock" "$D/usr/bin/commdo
 install -Dm644 packaging/commdock.desktop "$D/usr/share/applications/commdock.desktop"
 install -Dm644 packaging/commdock.svg "$D/usr/share/icons/hicolor/scalable/apps/commdock.svg"
 install -Dm644 README.md "$D/usr/share/doc/commdock/README.md"
+install -Dm644 README.de.md "$D/usr/share/doc/commdock/README.de.md"
 install -Dm644 LICENSE "$D/usr/share/doc/commdock/copyright"
 python3 packaging/licenses.py | gzip -9n > "$D/usr/share/doc/commdock/THIRD-PARTY.txt.gz"
 mkdir "$D/DEBIAN"

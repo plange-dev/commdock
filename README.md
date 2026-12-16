@@ -1,72 +1,76 @@
 # CommDock
 
-Öffnet die offizielle Teams-Webseite unter Ubuntu als eigene App mit Tray-Symbol. Geschrieben in Rust.
-Ein eigenständiges Projekt, nicht von Microsoft und nicht mit Microsoft verbunden.
+[Deutsch](README.de.md)
 
-Die Seite selbst läuft in Google Chrome oder Microsoft Edge, weil Anrufe und Besprechungen dort unterstützt werden.
-Was Teams im Web kann, kann deshalb auch CommDock, aber nicht mehr.
+An unofficial Microsoft Teams client for Linux, written in Rust. It opens the official Teams web app in its own window and adds a system tray icon, autostart and meeting links.
 
-> **Frühe Version:** Fenster, Tray und Kontowechsel sind automatisiert getestet, Anmeldung und Anrufe mit einem echten Konto noch nicht.
+CommDock is an independent project. It is not made by, affiliated with or endorsed by Microsoft.
 
-## Installieren (Ubuntu ab 22.04, Intel/AMD)
+> **Early version:** Windows, tray and account switching are covered by automated tests. Signing in and calling with a real account have not been tested yet.
 
-1. Google Chrome oder Microsoft Edge als `.deb` installieren. Das Chromium aus dem Snap Store reicht nicht.
-2. Unter [Releases](https://github.com/plange-dev/commdock/releases/latest) die Datei `commdock_amd64.deb` herunterladen und im Download-Ordner ausführen:
+## Features
+
+- **System tray:** hide and restore the window, with a red dot and a count for unread messages
+- **Autostart:** start hidden in the tray when you log in
+- **Two accounts:** switch between work or school and personal, each with its own browser profile
+- **Meeting links:** `msteams:` links open in a second window, so a running call is not interrupted
+
+The page itself runs in Google Chrome or Microsoft Edge, because calls and meetings are supported there. CommDock can do what Teams on the web can do, but no more than that.
+
+## Install (Ubuntu 22.04 or later, Intel/AMD)
+
+1. Install Google Chrome or Microsoft Edge as a `.deb` package. Chromium from the Snap Store does not work.
+2. Download `commdock_amd64.deb` from [Releases](https://github.com/plange-dev/commdock/releases/latest) and run this in your download folder:
    `sudo apt install ./commdock_amd64.deb`
-3. „CommDock“ öffnen und auf der Microsoft-Seite anmelden.
-4. Benachrichtigungen, Mikrofon und Kamera erlauben, wenn der Browser danach fragt.
+3. Open CommDock and sign in on the Microsoft page.
+4. Allow notifications, microphone and camera when the browser asks.
 
-## Bedienung
+The app menu is currently in German. The entries are translated below.
 
-- **Fenster schließen (X):** Die App bleibt im Tray. Die Seite wird dabei neu geladen, ein laufender Anruf endet also.
-- **Anruf läuft und das Fenster soll weg:** im Tray-Menü „In den Tray“ wählen. Das lädt nichts neu.
-- **Tray-Menü:** Ungelesene, Öffnen, Kontotyp, Autostart, Neu laden, Beenden
-- **Roter Punkt:** Es gibt Ungelesenes. Die Zahl liest die App aus dem Fenstertitel, sonst nichts.
-- **Besprechungslinks** (`msteams:`) öffnen in einem zweiten Fenster.
+## Usage
 
-## Wenn etwas hakt
+| Tray menu | Meaning |
+|---|---|
+| Öffnen / In den Tray | Open / hide in the tray |
+| Arbeit oder Schule / Privates Konto | Work or school / personal account |
+| Beim Anmelden starten | Start at login |
+| Neu laden | Reload |
+| Beenden | Quit |
 
-- **Kein Tray-Symbol:** Ubuntu braucht die Erweiterung „AppIndicators“, normalerweise ist sie vorinstalliert.
-  `sudo apt install gnome-shell-extension-appindicator`, dann neu anmelden. Ohne Tray beendet das X die App.
-- **Unscharfe Schrift** bei krummer Skalierung unter Wayland: Stell die Anzeige auf 100 oder 200 Prozent.
-- **Abmelden und alles löschen:** App beenden, dann `~/.local/share/commdock` löschen.
+**Closing the window ends a running call.** The app stays in the tray, but the page is reloaded. To hide the window during a call, choose "In den Tray" from the tray menu.
 
-## Datenschutz
+## Troubleshooting
 
-Die Anmeldung läuft nur zwischen Browser und Microsoft. CommDock sieht weder Passwort noch Nachrichten.
-Jedes Konto hat ein eigenes Browserprofil, getrennt von deinem normalen Browser.
+- **No tray icon:** Ubuntu needs the AppIndicators extension, which is normally preinstalled.
+  Run `sudo apt install gnome-shell-extension-appindicator`, then log out and back in. Without a tray, closing the window quits the app.
+- **Blurry text** with fractional scaling on Wayland: set the display scale to 100 or 200 percent.
+- **Remove all data:** quit the app, then delete `~/.local/share/commdock`.
 
-## Selbst bauen
+## Privacy
+
+Signing in happens only between the browser and Microsoft. CommDock sees neither your password nor your messages. It reads the unread count from the window title and nothing else.
+
+## Build from source
+
+You need a current Rust toolchain from [rustup.rs](https://rustup.rs).
 
     sudo apt install build-essential
-    cargo build --release          # Programm
-    packaging/build-deb.sh         # Ubuntu-Paket
+    cargo build --release          # program
+    packaging/build-deb.sh         # Ubuntu package
 
-## Branches und Versionen
+## Branches and versions
 
-| Branch | Inhalt | Version |
+| Branch | Content | Version |
 |---|---|---|
-| `main` | stabil, daraus entstehen die Releases | startet mit 1.0.0 |
-| `nightly` | neue Änderungen zum Testen | immer genau eine Version höher als `main` |
+| `main` | stable, used for releases | started at 1.0.0 |
+| `nightly` | new changes for testing | always exactly one version ahead of `main` |
 
-Gezählt wird 1.0.1 bis 1.0.9, danach kommt 1.1.0. Pakete zum Testen liegen unter **Actions** beim jeweiligen Lauf.
-
-### Änderungen übernehmen
-
-1. Auf `nightly` arbeiten und testen.
-2. Pull Request von `nightly` nach `main` öffnen und mit **Create a merge commit** übernehmen.
-3. Unter **Releases** eine Version mit dem Tag der neuen `main`-Version anlegen, zum Beispiel `v1.0.1`. GitHub hängt das Paket selbst an.
-4. `nightly` auf die nächste Version setzen:
-
-        git checkout nightly && git pull && git fetch origin
-        git merge origin/main
-        packaging/version.sh bump
-        git commit -am "nightly: nächste Version" && git push
+Versions count from 1.0.1 to 1.0.9, followed by 1.1.0. The release steps are described in the [German README](README.de.md#branches-und-versionen).
 
 ## Maintainer
 
-[@plange-dev](https://github.com/plange-dev) entwickelt und betreut CommDock. Fehler und Wünsche bitte als [Issue](https://github.com/plange-dev/commdock/issues) melden.
+CommDock is developed and maintained by [@plange-dev](https://github.com/plange-dev). Please report bugs and ideas as an [issue](https://github.com/plange-dev/commdock/issues). Pull requests go to `nightly`.
 
-## Lizenz
+## License
 
-MIT, siehe `LICENSE`. Microsoft und Microsoft Teams sind Marken der Microsoft-Unternehmensgruppe.
+MIT, see [LICENSE](LICENSE). Microsoft and Microsoft Teams are trademarks of the Microsoft group of companies.
