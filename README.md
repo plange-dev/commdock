@@ -42,12 +42,26 @@ Jedes Konto hat ein eigenes Browserprofil, getrennt von deinem normalen Browser.
     cargo build --release          # Programm
     packaging/build-deb.sh         # Ubuntu-Paket
 
-## Neue Version veröffentlichen
+## Branches und Versionen
 
-1. Version in `Cargo.toml` erhöhen, `cargo build` ausführen und beides committen.
-2. `git tag v0.1.1 && git push origin main v0.1.1`
+| Branch | Inhalt | Version |
+|---|---|---|
+| `main` | stabil, daraus entstehen die Releases | startet mit 1.0.0 |
+| `nightly` | neue Änderungen zum Testen | immer genau eine Version höher als `main` |
 
-GitHub baut das Paket dann selbst und legt es unter Releases ab.
+Gezählt wird 1.0.1 bis 1.0.9, danach kommt 1.1.0. Pakete zum Testen liegen unter **Actions** beim jeweiligen Lauf.
+
+### Änderungen übernehmen
+
+1. Auf `nightly` arbeiten und testen.
+2. Pull Request von `nightly` nach `main` öffnen und mit **Create a merge commit** übernehmen.
+3. Unter **Releases** eine Version mit dem Tag der neuen `main`-Version anlegen, zum Beispiel `v1.0.1`. GitHub hängt das Paket selbst an.
+4. `nightly` auf die nächste Version setzen:
+
+        git checkout nightly && git pull && git fetch origin
+        git merge origin/main
+        packaging/version.sh bump
+        git commit -am "nightly: nächste Version" && git push
 
 ## Maintainer
 
