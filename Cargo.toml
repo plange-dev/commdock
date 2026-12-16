@@ -1,0 +1,18 @@
+[package]
+name = "commdock"
+version = "0.1.0"
+edition = "2024"
+description = "Oeffnet Teams im Web als Ubuntu-App mit Tray-Symbol"
+license = "MIT"
+authors = ["plange-dev <6079341+plange-dev@users.noreply.github.com>"]
+repository = "https://github.com/plange-dev/commdock"
+
+[dependencies]
+dirs = "6"
+ksni = { version = "0.3", features = ["blocking"] }
+libc = "0.2"
+x11rb = "0.14"
+
+[profile.release]
+strip = true
+lto = "thin"

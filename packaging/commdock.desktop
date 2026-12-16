@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=CommDock
+GenericName=Teams im Web
+Comment=Teams im Web mit Tray-Symbol
+Keywords=teams;chat;besprechung;meeting;
+Exec=commdock %u
+Icon=commdock
+Categories=Network;InstantMessaging;VideoConference;
+MimeType=x-scheme-handler/msteams;
+StartupWMClass=commdock
